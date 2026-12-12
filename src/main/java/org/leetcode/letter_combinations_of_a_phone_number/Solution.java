@@ -42,6 +42,32 @@ public class Solution {
         return allCombinations(keypad, "", new ArrayList<>());
     }
 
+    public List<String> letterCombinationsIterative(String digits) {
+        Map<String, String> keypad = Map.of("2", "abc",
+                "3", "def",
+                "4", "ghi",
+                "5", "jkl",
+                "6", "mno",
+                "7", "pqrs",
+                "8", "tuv",
+                "9", "wxyz");
+
+        List<String> list = Arrays.stream(digits.split("")).map(keypad::get).toList();
+        List<String> result = new ArrayList<>();
+
+        for (String str : list) {
+
+            List<String> splitLetters = Arrays.stream(str.split("")).toList();
+            if (result.isEmpty()) result = splitLetters;
+            else {
+                result = result.stream()
+                        .flatMap(p -> splitLetters.stream().map(s -> p + s)).toList();
+            }
+        }
+
+        return result;
+    }
+
     public static void main(String[] args) {
         Solution solution = new Solution();
 
