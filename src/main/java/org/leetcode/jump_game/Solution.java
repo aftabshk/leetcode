@@ -25,6 +25,7 @@ public class Solution {
 //        return canJump(nums, 0);
 //    }
 
+    /* The idea is to figure out in each iteration how far you can go. If you can't go any further then you are stuck*/
     public boolean canJump(int[] nums) {
         int canGoTill = 0;
         int i = 0;
