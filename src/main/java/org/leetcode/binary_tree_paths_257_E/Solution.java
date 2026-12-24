@@ -28,23 +28,27 @@ public class Solution {
     }
 
     private List<String> binaryTreePaths(List<TreeNode> paths, TreeNode node, List<String> result) {
-        paths.add(node); // CHOOSE FOR ATTEMPT
 
         if (node.left == null && node.right == null) { // SOLUTION
             result.add(paths.stream().map(p -> "" + p.val).collect(Collectors.joining("->")));
         }
 
-        if (node.left != null) // PRUNE
-            binaryTreePaths(paths, node.left, result); // ATTEMPT
-        if (node.right != null) // PRUNE
-            binaryTreePaths(paths, node.right, result); // ATTEMPT
+        for (TreeNode childNode : new TreeNode[]{node.left, node.right}) {
 
-        paths.remove(paths.size() - 1); // BACKTRACK
+            if (childNode == null) continue;
+
+            paths.add(childNode); // CHOOSE FOR ATTEMPT
+            binaryTreePaths(paths, childNode, result); // ATTEMPT
+            paths.remove(paths.size() - 1); // BACKTRACK
+        }
 
         return result;
     }
 
     public List<String> binaryTreePaths(TreeNode root) {
-        return binaryTreePaths(new ArrayList<>(), root, new ArrayList<>());
+        List<TreeNode> path = new ArrayList<>();
+        path.add(root);
+
+        return binaryTreePaths(path, root, new ArrayList<>());
     }
 }
