@@ -27,19 +27,20 @@ public class Solution {
         }
     }
 
-    private List<String> binaryTreePaths(List<TreeNode> paths, TreeNode node, List<String> result) {
+    private List<String> binaryTreePaths(List<TreeNode> path, TreeNode node, List<String> result) {
 
         if (node.left == null && node.right == null) { // SOLUTION
-            result.add(paths.stream().map(p -> "" + p.val).collect(Collectors.joining("->")));
+            result.add(path.stream().map(p -> "" + p.val).collect(Collectors.joining("->")));
+            return result;
         }
 
         for (TreeNode childNode : new TreeNode[]{node.left, node.right}) {
 
             if (childNode == null) continue;
 
-            paths.add(childNode); // CHOOSE FOR ATTEMPT
-            binaryTreePaths(paths, childNode, result); // ATTEMPT
-            paths.remove(paths.size() - 1); // BACKTRACK
+            path.add(childNode); // CHOOSE FOR ATTEMPT
+            binaryTreePaths(path, childNode, result); // ATTEMPT
+            path.remove(path.size() - 1); // BACKTRACK
         }
 
         return result;
