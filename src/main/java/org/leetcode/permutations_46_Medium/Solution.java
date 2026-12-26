@@ -6,20 +6,20 @@ import java.util.List;
 
 public class Solution {
 
-    public List<List<Integer>> permute(Integer index, List<Integer> perm1, List<List<Integer>> result, int[] nums) {
-        if (index == perm1.size() - 1) {
-            result.add(new ArrayList<>(perm1));
+    public List<List<Integer>> permute(Integer index, List<Integer> permutation, List<List<Integer>> result, int[] nums) {
+        if (index == permutation.size() - 1) { // Solution
+            result.add(new ArrayList<>(permutation));
             return result;
         }
 
-        List<Integer> perm2 = new ArrayList<>(perm1);
-        for (int i = index; i < perm1.size(); i++) {
-            permute(index + 1, perm2, result, nums);
-            if (i != perm2.size() - 1) {
+        for (int i = index; i < permutation.size(); i++) {
+            permute(index + 1, new ArrayList<>(permutation), result, nums); // ATTEMPT
+            if (i != permutation.size() - 1) {
 
-                Integer temp = perm2.get(index);
-                perm2.set(index, perm2.get(i + 1));
-                perm2.set(i + 1, temp);
+                /* BACKTRACK */
+                Integer temp = permutation.get(index);
+                permutation.set(index, permutation.get(i + 1));
+                permutation.set(i + 1, temp);
             }
         }
 
@@ -29,6 +29,9 @@ public class Solution {
     public List<List<Integer>> permute(int[] nums) {
         if (nums.length == 1) return List.of(List.of(nums[0]));
 
-        return permute(0, Arrays.stream(nums).boxed().toList(), new ArrayList<>(), nums);
+        List<Integer> perm = new ArrayList<>();
+        Arrays.stream(nums).boxed().forEach(perm::add);
+
+        return permute(0, perm, new ArrayList<>(), nums);
     }
 }
