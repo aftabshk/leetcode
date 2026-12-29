@@ -1,9 +1,7 @@
-package org.leetcode.container_with_most_water;
+package org.leetcode.container_with_most_water_11_medium;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class SolutionTest {
 
